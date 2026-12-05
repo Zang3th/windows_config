@@ -77,6 +77,10 @@
     }
   ],
 
+  "floating_applications": [
+    { "kind": "Exe", "id": "obs64.exe", "matching_strategy": "Equals" }
+  ],
+
   "ignore_rules": [
     { "kind": "Exe", "id": "yasb.exe", "matching_strategy": "Equals" },
     { "kind": "Exe", "id": "Sandbox.exe", "matching_strategy": "Equals" },
