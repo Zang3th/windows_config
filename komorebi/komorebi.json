@@ -78,12 +78,12 @@
   ],
 
   "floating_applications": [
-    { "kind": "Exe", "id": "obs64.exe", "matching_strategy": "Equals" }
+    { "kind": "Exe", "id": "obs64.exe", "matching_strategy": "Equals" },
+    { "kind": "Exe", "id": "(?i)(sandbox|engine|sim).*\\.exe$", "matching_strategy": "Regex" }
   ],
 
   "ignore_rules": [
     { "kind": "Exe", "id": "yasb.exe", "matching_strategy": "Equals" },
-    { "kind": "Exe", "id": "Sandbox.exe", "matching_strategy": "Equals" },
     [
       { "kind": "Title", "id": "[Pp]icture.in.[Pp]icture", "matching_strategy": "Regex" },
       { "kind": "Class", "id": "Chrome_WidgetWin_1|MozillaDialogClass", "matching_strategy": "Regex" }
