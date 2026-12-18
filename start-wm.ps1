@@ -7,17 +7,21 @@
     "reset" when komorebi or the bar get stuck.
 
     -InstallShortcut  creates "Tiling WM" in the Start Menu (pin it from there).
+    -InstallAutostart creates the same shortcut in the Startup folder, so the
+                      desktop starts at logon. Delete it there to undo.
     -Stop             only stops komorebi, whkd and yasb.
 #>
 param(
     [switch]$InstallShortcut,
+    [switch]$InstallAutostart,
     [switch]$Stop
 )
 
 $ErrorActionPreference = 'Stop'
 
-if ($InstallShortcut) {
-    $lnkPath = Join-Path ([Environment]::GetFolderPath('Programs')) 'Tiling WM.lnk'
+if ($InstallShortcut -or $InstallAutostart) {
+    $folder  = [Environment]::GetFolderPath($InstallAutostart ? 'Startup' : 'Programs')
+    $lnkPath = Join-Path $folder 'Tiling WM.lnk'
     $shell   = New-Object -ComObject WScript.Shell
     $lnk     = $shell.CreateShortcut($lnkPath)
     # conhost --headless runs pwsh without flashing a console window

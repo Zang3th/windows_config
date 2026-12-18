@@ -48,12 +48,12 @@ if ($Host.Name -eq 'ConsoleHost' -and -not [Console]::IsOutputRedirected) {
     Set-PSReadLineKeyHandler -Key Tab       -Function MenuComplete
     Set-PSReadLineKeyHandler -Key UpArrow   -Function HistorySearchBackward
     Set-PSReadLineKeyHandler -Key DownArrow -Function HistorySearchForward
-    Set-PSReadLineKeyHandler -Key Ctrl+f    -Function AcceptSuggestion -ViMode Insert
+    Set-PSReadLineKeyHandler -Key Ctrl+e    -Function AcceptSuggestion -ViMode Insert
 
-    # fzf: Ctrl+r history search, Ctrl+t file picker
+    # fzf: Ctrl+r history search, Ctrl+f file picker (Ctrl+t is the terminal's new tab)
     if ((Get-Command fzf -ErrorAction SilentlyContinue) -and (Get-Module -ListAvailable PSFzf)) {
         Import-Module PSFzf
-        Set-PsFzfOption -PSReadlineChordProvider 'Ctrl+t' -PSReadlineChordReverseHistory 'Ctrl+r'
+        Set-PsFzfOption -PSReadlineChordProvider 'Ctrl+f' -PSReadlineChordReverseHistory 'Ctrl+r'
         # Tab/Shift+Tab to move through the history list
         $env:FZF_CTRL_R_OPTS = '--bind=tab:up,btab:down'
     }
