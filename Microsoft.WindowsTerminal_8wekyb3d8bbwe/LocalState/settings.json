@@ -18,6 +18,10 @@
                 "tabSwitcherMode": "disabled"
             },
             "id": "User.PrevTab"
+        },
+        {
+            "command": "closeTab",
+            "id": "User.CloseTab"
         }
     ],
     "copyFormatting": "none",
@@ -46,7 +50,7 @@
             "keys": "ctrl+l"
         },
         {
-            "id": "Terminal.CloseTab",
+            "id": "User.CloseTab",
             "keys": "ctrl+q"
         }
     ],
